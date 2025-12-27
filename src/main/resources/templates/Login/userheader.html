@@ -1,0 +1,67 @@
+<header th:fragment="headerFragment"
+        xmlns:th="http://www.thymeleaf.org"
+        style="position:sticky;top:0;z-index:1000;
+               background:#0A66C2;  /* Solid blue */
+               padding:12px 20px;
+               border-bottom:2px solid rgba(255,255,255,0.2);">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+
+        <!-- App Name -->
+        <h5 style="margin:0;
+                   font-weight:bold;
+                   color:white;">
+            Sabki Car 🚗
+        </h5>
+
+        <!-- User Actions -->
+        <div style="display:flex;align-items:center;gap:10px;">
+
+            <!-- User Name -->
+            <span style="color:white;font-size:14px;font-weight:500;"
+                  th:text="${session.loggedUser.firstName}">
+                User
+            </span>
+
+            <!-- Home -->
+            <a href="/userHome" class="btn-home">
+                🏠 Home
+            </a>
+
+            <!-- Logout -->
+            <a href="/logout" class="btn-logout">
+                🚪 Logout
+            </a>
+        </div>
+
+    </div>
+
+    <style>
+        .btn-home,
+        .btn-logout {
+            background: none;
+            border:1px solid #fff;
+            padding:6px 12px;
+            border-radius:6px;
+            text-decoration:none;
+            color:#fff;
+            font-size:14px;
+            font-weight:500;
+            transition: 0.2s;
+        }
+
+        .btn-home:hover,
+        .btn-logout:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        @media (max-width: 576px) {
+            .btn-home,
+            .btn-logout {
+                padding:5px 8px;
+                font-size:13px;
+            }
+        }
+    </style>
+
+</header>

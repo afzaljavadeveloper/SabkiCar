@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+<body>
+
+<div th:replace="fragments/header :: body"></div>
+
+<div style="text-align:center; margin-top:60px;">
+    <h1>Welcome, <span th:text="${name}">User</span> 👋</h1>
+    <p style="font-size:20px; color:#003B73">Your travel dashboard</p>
+</div>
+
+<div th:replace="fragments/footer :: body"></div>
+</body>
+</html>

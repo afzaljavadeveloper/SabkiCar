@@ -1,0 +1,110 @@
+<div th:fragment="footerFragment" xmlns:th="http://www.thymeleaf.org">
+
+    <!-- Footer -->
+    <footer style="
+        background: rgba(10,61,145,0.35);
+        backdrop-filter: blur(10px);
+        color: white;
+        text-align: center;
+        padding: 10px;
+        font-size: 13px;">
+        © 2025 IndianCar • Ride Together
+    </footer>
+
+    <!-- Floating Hamburger -->
+    <div class="hamburger" id="userHamburgerBtn">
+        <span></span>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="userMobileMenu">
+        <a href="/userHome">🏠 Home</a>
+        <a href="/passenger">🔍 Find Ride</a>
+        <a href="/offer-ride">🚗 Offer Ride</a>
+        <a href="/yourRides">📋 Your Rides</a>
+        <a href="/rides/my">🚘 Offered Rides</a>
+        <a href="/your-info">👤 Your Information</a>
+        <hr>
+        <a href="/logout" style="color:#dc3545;font-weight:600;">🚪 Logout</a>
+    </div>
+
+    <style>
+        /* Floating Hamburger Button */
+        .hamburger{
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2000;
+        }
+
+        .hamburger span,
+        .hamburger span::before,
+        .hamburger span::after{
+            width: 22px;
+            height: 2px;
+            background: #0A3D91;
+            position: absolute;
+            content: "";
+        }
+
+        .hamburger span::before{ top: -7px; }
+        .hamburger span::after{ top: 7px; }
+
+        /* Mobile Menu */
+        .mobile-menu{
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 240px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 2000;
+        }
+
+        .mobile-menu a{
+            padding: 14px 16px;
+            text-decoration: none;
+            color: #000;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-menu a:last-child{
+            border-bottom: none;
+        }
+
+        .mobile-menu hr{
+            margin: 6px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+
+    <script>
+        const hamburger = document.getElementById("userHamburgerBtn");
+        const menu = document.getElementById("userMobileMenu");
+
+        hamburger.onclick = function(e){
+            e.stopPropagation();
+            menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+        };
+
+        document.addEventListener("click", () => {
+            menu.style.display = "none";
+        });
+    </script>
+
+</div>

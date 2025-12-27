@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- REQUIRED FOR MOBILE -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#0d6efd">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #eaf4ff, #ffffff);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .otp-card {
+            width: 100%;
+            max-width: 380px;
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 120, 255, 0.15);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #0b2c4d;
+        }
+
+        p {
+            font-size: 0.9rem;
+            color: #4a6b8a;
+            margin-bottom: 18px;
+        }
+
+        .email {
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            border: 1px solid #cfe3ff;
+            background: #f4f9ff;
+            text-align: center;
+            letter-spacing: 4px;
+            margin-bottom: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .verify-btn {
+            background: linear-gradient(135deg, #4da3ff, #1f6fff);
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .resend-btn {
+            background: #ffffff;
+            color: #1f6fff;
+            border: 1px solid #1f6fff;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="otp-card">
+
+    <h2>Verify Email</h2>
+
+    <p>
+        Enter the OTP sent to<br>
+        <span class="email" th:text="${email}"></span>
+    </p>
+    <div th:if="${error}" style="color:red; margin-bottom:10px;">
+        <p th:text="${error}"></p>
+    </div>
+    <!-- VERIFY OTP -->
+    <form action="/verify-email-otp" method="post">
+        <input type="hidden" name="email" th:value="${email}"/>
+
+        <input type="text"
+               name="otp"
+               inputmode="numeric"
+               pattern="[0-9]*"
+               placeholder="Enter OTP"
+               maxlength="6"
+               required/>
+
+        <button class="verify-btn" type="submit">
+            Verify OTP
+        </button>
+    </form>
+
+    <!-- RESEND OTP -->
+    <form action="/resend-otp" method="post">
+        <input type="hidden" name="email" th:value="${email}"/>
+        <button class="resend-btn" type="submit">
+            Resend OTP
+        </button>
+    </form>
+
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+</div>
+
+</body>
+</html>

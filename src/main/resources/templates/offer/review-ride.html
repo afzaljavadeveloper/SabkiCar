@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>📊 Auto Price Review</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg:#eef4ff;
+      --card:#ffffff;
+      --text:#222;
+      --primary:#0d6efd;
+      --gradient1:#0d6efd;
+      --gradient2:#6610f2;
+      --total1:#ff7b00;
+      --total2:#ff0066;
+      --success1:#00b74a;
+      --success2:#00ff95;
+    }
+
+    .dark{
+      --bg:#0f172a;
+      --card:#111827;
+      --text:#f8fafc;
+      --primary:#38bdf8;
+      --gradient1:#3b82f6;
+      --gradient2:#0ea5e9;
+      --total1:#8b5cf6;
+      --total2:#ec4899;
+      --success1:#22c55e;
+      --success2:#a3e635;
+    }
+
+    body{
+      font-family:'Segoe UI', Arial;
+      margin:10px;
+      background:var(--bg);
+      color:var(--text);
+      transition:background .3s, color .3s;
+    }
+
+    h2{
+      text-align:center;
+      color:var(--primary);
+      font-weight:700;
+      margin-top:5px;
+    }
+
+    .toggle{
+      text-align:right;
+      margin-bottom:5px;
+    }
+    .toggle button{
+      background:linear-gradient(135deg,var(--gradient1),var(--gradient2));
+      color:white;
+      border:none;
+      padding:6px 14px;
+      border-radius:20px;
+      cursor:pointer;
+      box-shadow:0 5px 15px rgba(0,0,0,.25);
+    }
+
+    .table-container{
+      overflow-x:auto;
+      border-radius:16px;
+      background:var(--card);
+      box-shadow:0 10px 25px rgba(0,0,0,0.12);
+      margin-top:10px;
+      transition:.3s;
+      animation:fadeIn .5s ease-in-out;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(10px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+    }
+
+    thead tr{
+      background:linear-gradient(135deg,var(--gradient1),var(--gradient2));
+      color:white;
+    }
+
+    th,td{
+      padding:10px;
+      text-align:center;
+    }
+
+    tbody tr{
+      transition:.3s;
+    }
+    tbody tr:hover{
+      background:rgba(0,0,0,0.05);
+      transform:scale(1.01);
+    }
+
+    input{
+      width:80px;
+      padding:5px;
+      border-radius:10px;
+      border:1px solid #a5b4fc;
+      background:transparent;
+      color:var(--text);
+    }
+
+    input:focus{
+      outline:none;
+      box-shadow:0 0 5px var(--primary);
+    }
+
+    td button{
+      background:#ef4444;
+      color:white;
+      border:none;
+      border-radius:10px;
+      padding:6px 9px;
+      transition:.2s;
+    }
+
+    td button:hover{
+      transform:scale(1.1);
+      background:#dc2626;
+    }
+
+    .total-card{
+      margin-top:12px;
+      padding:15px;
+      text-align:center;
+      border-radius:20px;
+      color:white;
+      background:linear-gradient(135deg,var(--total1),var(--total2));
+      box-shadow:0 8px 20px rgba(0,0,0,0.35);
+      animation:fadeIn .4s ease-in-out;
+    }
+
+    #submitBtn{
+      background:linear-gradient(135deg,var(--success1),var(--success2));
+      color:white;
+      font-size:17px;
+      border-radius:14px;
+      display:block;
+      margin:18px auto;
+      padding:14px 25px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+      border:none;
+      transition:.2s;
+    }
+
+    #submitBtn:hover{
+      transform:scale(1.05);
+    }
+
+    @media(max-width:650px){
+      table thead{
+        display:none;
+      }
+      table,tbody,tr,td{
+        display:block;
+        width:100%;
+      }
+      tbody tr{
+        background:var(--card);
+        margin-bottom:12px;
+        border-radius:16px;
+        padding:10px;
+        box-shadow:0 6px 15px rgba(0,0,0,.18);
+      }
+      td{
+        text-align:left;
+        padding:6px 4px;
+      }
+      td:before{
+        font-weight:bold;
+        display:block;
+        opacity:.7;
+      }
+      td:nth-child(1):before{ content:"Route"; }
+      td:nth-child(2):before{ content:"KM"; }
+      td:nth-child(3):before{ content:"Price"; }
+      td:nth-child(4):before{ content:"Action"; }
+      input{
+        width:100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="toggle">
+  <button onclick="toggleMode()">
+    <i class="fa-solid fa-moon"></i> Dark / Light
+  </button>
+</div>
+
+<h2>📊 Auto Price Review</h2>
+
+<div class="table-container">
+  <table id="routeTable">
+    <thead>
+    <tr>
+      <th><i class="fa-solid fa-route"></i> Route</th>
+      <th><i class="fa-solid fa-road"></i> KM</th>
+      <th><i class="fa-solid fa-indian-rupee-sign"></i> Price</th>
+      <th><i class="fa-solid fa-gears"></i> Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="row : ${fare.breakdown}">
+      <td>
+        <i class="fa-solid fa-location-dot" style="color:var(--primary);"></i>
+        <span th:text="${row.from}"></span> →
+        <span th:text="${row.to}"></span>
+        <input type="hidden" class="from" th:value="${row.from}">
+        <input type="hidden" class="to" th:value="${row.to}">
+      </td>
+      <td>
+        <input th:if="${row.editable}" type="number" step="0.1" class="km" th:value="${row.km}" oninput="recalculate()"/>
+        <span th:if="${!row.editable}" th:text="${row.km}"></span>
+      </td>
+      <td>
+        <input th:if="${row.editable}" type="number" step="1" class="price" th:value="${row.price}" oninput="recalculate()"/>
+        <span th:if="${!row.editable}" th:text="${row.price}"></span>
+      </td>
+      <td>
+        <button th:if="${row.editable}" type="button" onclick="deleteRow(this)">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+        <span th:if="${!row.editable}"><b>Main ride</b></span>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="total-card">
+  🚗 Total KM: <span id="totalKm" th:text="${fare.totalKm}"></span><br>
+  💰 Total Price: ₹ <span id="totalPrice" th:text="${fare.totalPrice}"></span>
+</div>
+
+<button id="submitBtn" type="button" onclick="submitFinal()">
+  ✅ Confirm & Submit
+</button>
+
+<script>
+  let isSubmitting = false; // ✅ GLOBAL
+
+  function toggleMode(){
+    document.body.classList.toggle("dark");
+  }
+
+  function recalculate() {
+    let totalKm = 0;
+    let totalPrice = 0;
+
+    document.querySelectorAll("#routeTable tbody tr").forEach(row => {
+      const kmInput = row.querySelector(".km");
+      const priceInput = row.querySelector(".price");
+
+      if (kmInput) totalKm += parseFloat(kmInput.value || 0);
+      if (priceInput) totalPrice += parseFloat(priceInput.value || 0);
+    });
+
+    document.getElementById("totalKm").innerText = totalKm.toFixed(1);
+    document.getElementById("totalPrice").innerText = Math.round(totalPrice);
+  }
+
+  function deleteRow(btn) {
+    const row = btn.closest("tr");
+    row.style.opacity = "0";
+    setTimeout(() => row.remove(), 250);
+    setTimeout(recalculate, 300);
+  }
+
+  function submitFinal() {
+
+    if (isSubmitting) return; // 🔒 prevent double click
+    isSubmitting = true;
+
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.innerText = "⏳ Submitting...";
+
+    let segments = [];
+
+    document.querySelectorAll("#routeTable tbody tr").forEach(row => {
+      segments.push({
+        from: row.querySelector(".from").value,
+        to: row.querySelector(".to").value,
+        km: parseFloat(
+          row.querySelector(".km")
+            ? row.querySelector(".km").value
+            : row.querySelector("span").innerText
+        ),
+        price: parseFloat(
+          row.querySelector(".price")
+            ? row.querySelector(".price").value
+            : row.querySelectorAll("span")[1].innerText
+        )
+      });
+    });
+
+    let payload = {
+      segments: segments,
+      totalKm: parseFloat(document.getElementById("totalKm").innerText),
+      totalPrice: parseFloat(document.getElementById("totalPrice").innerText)
+    };
+
+    fetch("/final-submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.text())
+    .then(url => {
+      window.location.href = url;
+    })
+    .catch(err => {
+      alert("Error submitting ride: " + err);
+      btn.disabled = false;
+      btn.innerText = "✅ Confirm & Submit";
+      isSubmitting = false;
+    });
+  }
+</script>
+
+</body>
+</html>

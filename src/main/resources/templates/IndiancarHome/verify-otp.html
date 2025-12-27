@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Verify OTP - Indian Car Pooling</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Body & Container */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #0A66C2, #3A8DFF);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .otp-container {
+            background-color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #0A3D91;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #003B73;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        /* Flash message */
+        .message {
+            color: red;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* Input fields */
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 12px 0;
+            background-color: #0A66C2;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #004b97;
+        }
+
+        /* Small link */
+        .back-link {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .back-link a {
+            color: #0A66C2;
+            text-decoration: none;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 480px){
+            .otp-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="otp-container">
+    <h2>Verify OTP</h2>
+    <p>We have sent a 6-digit OTP to your phone number. Please enter it below to verify your account.</p>
+
+    <!-- Flash message -->
+    <div th:if="${message}" class="message" th:text="${message}"></div>
+
+    <form th:action="@{/verify-otp}" method="post">
+
+        <!-- OTP -->
+        <input type="text" name="otp" placeholder="Enter OTP" required pattern="[0-9]{6}" title="6-digit OTP">
+
+        <button type="submit">Verify OTP</button>
+    </form>
+
+    <p class="back-link">
+        Didn't receive OTP? <a th:href="@{/resend-otp}">Resend OTP</a>
+    </p>
+</div>
+
+</body>
+</html>

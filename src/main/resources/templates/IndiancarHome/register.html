@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/header :: head"></head>
+
+<body>
+
+<div th:replace="fragments/header :: body"></div>
+
+<!-- ================= AI BACKGROUND ================= -->
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: #000;
+        overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .ai-bg {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at top, #00264d, #000);
+        z-index: -2;
+    }
+
+    .particles {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        background: url("/images/particles.png");
+        opacity: 0.3;
+        animation: moveParticles 12s linear infinite;
+        z-index: -1;
+    }
+
+    @keyframes moveParticles {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-800px); }
+    }
+
+    /* Register Container */
+    .register-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 90vh;
+        padding: 40px 20px;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 520px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(18px);
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 0 40px rgba(0, 200, 255, 0.3);
+        border: 1px solid rgba(255,255,255,0.15);
+        animation: fadeIn 1.3s;
+        color: #fff;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Headings */
+    .register-card h2 {
+        font-size: 32px;
+        text-shadow: 0 0 15px rgba(0,200,255,0.9);
+        margin-bottom: 5px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+        margin-bottom: 25px;
+        color: #cceeff;
+    }
+
+    /* INPUT FIELDS */
+    .register-card input,
+    .register-card select {
+        width: 100%;
+        padding: 14px 16px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.35);
+        background: rgba(255,255,255,0.07);
+        font-size: 16px;
+        color: #fff;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .register-card input:focus,
+    .register-card select:focus {
+        border-color: #00c8ff;
+        box-shadow: 0 0 15px rgba(0,200,255,0.6);
+    }
+
+    /* Name Fields Side-by-Side */
+    .name-fields {
+        display: flex;
+        gap: 10px;
+    }
+    .name-fields input { flex: 1; }
+
+    /* Labels */
+    label {
+        display: block;
+        margin-bottom: 5px;
+        color: #aee6ff;
+        font-size: 14px;
+    }
+
+    /* Gender Section */
+    .gender-options {
+        display: flex;
+        gap: 20px;
+        margin-top: 5px;
+        color: #eee;
+    }
+
+    .gender-options input {
+        width: 15px;
+        height: 15px;
+    }
+
+    /* Main Button */
+    .btn-main {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #00c8ff, #007bff);
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 0 30px rgba(0,200,255,0.7);
+        transition: 0.3s;
+        margin-top: 15px;
+    }
+
+    .btn-main:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 50px rgba(0,200,255,1);
+    }
+
+    .small-text {
+        font-size: 12px;
+        color: #ddd;
+        margin-top: 10px;
+        margin-bottom: 15px;
+    }
+
+    .login-link {
+        margin-top: 15px;
+        color: #00c8ff;
+    }
+
+    .login-link a {
+        color: #4dc9ff;
+        text-decoration: none;
+    }
+</style>
+
+<div class="ai-bg"></div>
+<div class="particles"></div>
+
+<!-- ================= FORM CARD ================= -->
+<div class="register-container">
+    <div class="register-card">
+
+        <h2>Create AI Account</h2>
+        <p class="subtitle">Smart • Secure • Fast</p>
+
+        <form action="/register" method="post">
+
+            <div class="name-fields">
+                <input type="text" name="firstName" placeholder="First Name" required>
+                <input type="text" name="lastName" placeholder="Surname" required>
+            </div>
+
+            <label>Date of Birth</label>
+            <input type="date" name="dob" required>
+
+            <label>Gender</label>
+            <div class="gender-options">
+                <label><input type="radio" name="gender" value="Female" required> Female</label>
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                <label><input type="radio" name="gender" value="Custom"> Custom</label>
+            </div>
+
+            <input type="email" name="email" placeholder="Email Address" required
+                   pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
+
+            <label>Mobile Number</label>
+            <select name="countryCode" required>
+                <option value="+91" selected>+91 (India)</option>
+                <option value="+1">+1 (USA)</option>
+                <option value="+44">+44 (UK)</option>
+                <option value="+971">+971 (UAE)</option>
+                <option value="+61">+61 (Australia)</option>
+            </select>
+
+            <input type="text" name="phone" placeholder="Enter 10-digit mobile number" required pattern="[0-9]{10}">
+
+            <input type="password" name="password" placeholder="Create Password" required
+                   pattern="(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}">
+
+            <p class="small-text">
+                Your data is encrypted using next-gen AI protection.
+            </p>
+
+            <button type="submit" class="btn-main">Create Account</button>
+        </form>
+
+        <p class="login-link">Already registered? <a href="/login">Login</a></p>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: body"></div>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- REQUIRED FOR MOBILE -->
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0d6efd">
+  <title>Ride Search | SabkiCar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Body & Background */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      background: #0f0f0f;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Animated gradient background */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 40px;
+      font-weight: 600;
+      font-size: 22px;
+      color: #fff;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      position: relative;
+    }
+
+    /* Centered search card */
+    .search-card {
+      margin: auto;
+      max-width: 650px;
+      width: 90%;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 50px 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      text-align: center;
+      color: #fff;
+      position: relative;
+      z-index: 10;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+
+    .search-card h1 {
+      font-size: 36px;
+      margin-bottom: 30px;
+      color: #00ffe0;
+      text-shadow: 0 0 10px #00ffe0;
+    }
+
+    .search-card .ride-wish {
+      font-size: 18px;
+      margin-bottom: 30px;
+      color: #fff;
+    }
+
+    /* Inputs */
+    .search-input {
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border: none;
+      margin-bottom: 20px;
+      font-size: 16px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      transition: 0.3s all;
+    }
+    .search-input::placeholder { color: rgba(255,255,255,0.7); }
+    .search-input:focus {
+      outline: none;
+      box-shadow: 0 0 12px #00ffe0;
+      background: rgba(0,255,224,0.1);
+    }
+
+    /* Search Button */
+    .btn-search {
+      width: 100%;
+      padding: 16px 0;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #00ffe0, #0077ff);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(0,255,224,0.5);
+      transition: all 0.3s ease;
+    }
+    .btn-search:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,255,224,0.7);
+    }
+
+    /* Autocomplete */
+    .autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.9);
+      border-radius: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+    .autocomplete-item {
+      padding: 12px 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+      color: #00ffe0;
+    }
+    .autocomplete-item:hover {
+      background: rgba(0,255,224,0.2);
+    }
+
+    /* Footer */
+    footer {
+      padding: 15px 0;
+      text-align: center;
+      color: #fff;
+      font-size: 14px;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(5px);
+      position: relative;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- HEADER -->
+<div th:replace="~{Login/userheader :: headerFragment}"></div>
+
+<div class="search-card">
+  <h1>🚀 Find Your Ride</h1>
+  <div class="ride-wish"> <span th:text="${user.firstName}">User</span> की यात्रा शानदार हो </div>
+
+  <form action="/passenger/search" method="get">
+    <div style="position:relative;">
+      <input type="text" id="source" name="source" class="search-input" placeholder="From" autocomplete="off" required>
+      <div id="sourceList" class="autocomplete-list"></div>
+    </div>
+
+    <div style="position:relative;">
+      <input type="text" id="destination" name="destination" class="search-input" placeholder="To" autocomplete="off" required>
+      <div id="destinationList" class="autocomplete-list"></div>
+    </div>
+
+    <input type="date" name="date" class="search-input" required>
+    <button type="submit" class="btn-search">Search Ride</button>
+  </form>
+</div>
+
+<!-- FOOTER -->
+<div th:replace="~{Login/userfooter :: footerFragment}"></div>
+
+<script>
+  // Disable past dates
+  const dateInput = document.querySelector("input[type='date']");
+  const today = new Date().toISOString().split("T")[0];
+  dateInput.setAttribute("min", today);
+
+  // Autocomplete function
+  async function loadPlaceSuggestions(query, listElement) {
+    if(query.length < 2){ listElement.innerHTML=""; return; }
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=in&limit=10&q=${encodeURIComponent(query)}`);
+      const data = await res.json();
+      listElement.innerHTML="";
+      const seen = new Set();
+      data.forEach(place=>{
+        const addr = place.address||{};
+        const area = addr.suburb||addr.neighbourhood||addr.village||addr.hamlet||"";
+        const city = addr.city||addr.town||addr.county||addr.state_district||"";
+        const state = addr.state||"";
+        let displayText = [area, city, state].filter(Boolean).join(", ")||place.display_name;
+        if(seen.has(displayText.toLowerCase())) return;
+        seen.add(displayText.toLowerCase());
+        const div = document.createElement("div");
+        div.textContent = displayText;
+        div.className="autocomplete-item";
+        div.onclick = ()=>{ listElement.previousElementSibling.value=displayText; listElement.innerHTML=""; };
+        listElement.appendChild(div);
+      });
+    } catch(e){ console.error(e); }
+  }
+
+  document.getElementById("source").addEventListener("input", function(){ loadPlaceSuggestions(this.value, document.getElementById("sourceList")); });
+  document.getElementById("destination").addEventListener("input", function(){ loadPlaceSuggestions(this.value, document.getElementById("destinationList")); });
+
+  // Animated particle background
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const particles = [];
+  const particleCount = 100;
+
+  for(let i=0;i<particleCount;i++){
+    particles.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*2+1, dx:(Math.random()-0.5)*0.5, dy:(Math.random()-0.5)*0.5});
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(0,255,224,0.5)';
+      ctx.fill();
+      p.x += p.dx;
+      p.y += p.dy;
+      if(p.x<0||p.x>canvas.width) p.dx*=-1;
+      if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  window.addEventListener('resize',()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>

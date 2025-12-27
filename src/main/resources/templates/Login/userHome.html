@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#0d6efd">
+
+    <title>User Home</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f9ff;
+            margin: 0;
+        }
+
+        /* HERO */
+      .hero {
+    min-height: 85vh;
+    background:
+        linear-gradient(135deg, rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("/images/car2.jpg") center/cover no-repeat;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0d6efd, #00c6ff);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* BUTTONS */
+        .hero-btn {
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin: 8px;
+            transition: 0.3s ease;
+        }
+
+        .btn-find {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .btn-find:hover {
+            background: #0b5ed7;
+            transform: translateY(-2px);
+        }
+
+        .btn-offer {
+            background: #34a853;
+            color: white;
+        }
+
+        .btn-offer:hover {
+            background: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .btn-your {
+            background: #ff9800;
+            color: white;
+        }
+
+        .btn-your:hover {
+            background: #e68900;
+            transform: translateY(-2px);
+        }
+
+        /* AI INFO CARDS */
+        .info-section {
+            margin-top: -70px;
+            padding-bottom: 40px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .info-card h5 {
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .icon {
+            font-size: 34px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ GLOBAL HEADER -->
+<div th:replace="~{Login/userheader :: headerFragment}"></div>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div>
+        <div class="hero-badge">🤖 AI Ride Platform</div>
+
+        <h1>
+            Welcome,
+            <span th:text="${user != null ? user.firstName : 'user'}">User</span> 👋
+        </h1>
+
+        <p>Smart ride sharing • Save money • Travel together</p>
+
+        <div class="mt-4">
+            <a href="/passenger" class="btn hero-btn btn-find">
+                🔍 Find a Ride
+            </a>
+
+            <a href="/offer-ride" class="btn hero-btn btn-offer">
+                🚗 Offer a Ride
+            </a>
+
+            <a href="/yourRides" class="btn hero-btn btn-your">
+                📍 Your Rides
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- INFO CARDS -->
+<div class="container info-section">
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="info-card">
+                <div class="icon">⚡</div>
+                <h5>Fast Matching</h5>
+                <p>AI suggests the best rides instantly based on your route.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="info-card">
+                <div class="icon">💰</div>
+                <h5>Save Money</h5>
+                <p>Split fuel costs and travel smarter every time.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="info-card">
+                <div class="icon">🛡️</div>
+                <h5>Trusted Community</h5>
+                <p>Verified drivers, secure bookings and safe rides.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ✅ GLOBAL FOOTER -->
+<div th:replace="~{Login/userfooter :: footerFragment}"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

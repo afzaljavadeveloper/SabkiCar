@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#0d6efd">
+
+    <title>Driver Profile</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f9ff;
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+        }
+
+        .profile-container {
+            max-width: 420px;
+            margin: 90px auto;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 22px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            animation: floatUp 1.2s ease-out;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(40px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .profile-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .info-row {
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+
+        .verified-badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-left: 6px;
+        }
+
+        .car-box {
+            background: linear-gradient(145deg, #e8f1ff, #ffffff);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            margin-top: 18px;
+        }
+
+        .trust-box {
+            background: #eafff1;
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 14px;
+            margin-top: 22px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ GLOBAL HEADER (Back Button Included) -->
+<div th:replace="Login/userheader :: headerFragment"></div>
+
+<div class="profile-container">
+
+    <div class="profile-title">Driver Profile 🚘</div>
+
+    <!-- NAME -->
+    <div class="info-row">
+        <strong>Name:</strong>
+        <span th:text="${driver.firstName + ' ' + driver.lastName}">Driver Name</span>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="info-row">
+        <strong>Email:</strong>
+        <span th:if="${driver.email != null}"
+              th:text="${#strings.substring(driver.email,0,4)
+              + '*****'
+              + #strings.substring(driver.email, driver.email.indexOf('@'))}">
+        </span>
+        <span class="badge bg-success verified-badge">Verified</span>
+    </div>
+
+    <!-- PHONE -->
+    <div class="info-row">
+        <strong>Phone:</strong>
+        <span th:if="${driver.phone != null}"
+              th:text="'+91 ******' + ${#strings.substring(driver.phone, driver.phone.length()-4)}">
+        </span>
+        <span class="badge bg-success verified-badge">Verified</span>
+    </div>
+
+    <!-- CAR DETAILS -->
+    <div class="car-box" th:if="${ride != null}">
+        <div class="mb-2">
+            <strong>Car Type:</strong>
+            <span th:text="${ride.carType}">Sedan / SUV</span>
+        </div>
+        <div>
+            <strong>Car Number:</strong>
+            <span th:text="${ride.carNumber}">MH12AB1234</span>
+        </div>
+    </div>
+
+    <!-- NO CAR INFO -->
+    <div class="alert alert-warning text-center mt-3"
+         th:if="${ride == null}">
+        🚗 Car details not available
+    </div>
+
+    <!-- TRUST MESSAGE -->
+    <div class="trust-box mt-3">
+        ✅ Email & phone verified via OTP<br>
+        📩 Trip details will be shared
+        <strong>5 hours before departure</strong>
+    </div>
+
+</div>
+
+<!-- ✅ GLOBAL FOOTER -->
+<div th:replace="Login/userfooter :: footerFragment"></div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<div th:fragment="footer" xmlns:th="http://www.w3.org/1999/xhtml">
+
+  <footer style="
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(10px);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;">
+    © 2025 Sabki Car • Carpool Smarter
+  </footer>
+
+  <div class="hamburger" id="hamburgerBtn">
+    <span></span>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/">🏠 Home</a>
+    <a href="/login">🔐 Login</a>
+    <a href="/signup">📝 Sign Up</a>
+    <a href="/contact">📞 Contact</a>
+  </div>
+
+  <style>
+    .hamburger {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 56px;
+        height: 56px;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 2000;
+    }
+    .hamburger span,
+    .hamburger span::before,
+    .hamburger span::after {
+        width: 22px;
+        height: 2px;
+        background: #0d6efd;
+        position: absolute;
+        content: "";
+    }
+    .hamburger span::before { top: -7px; }
+    .hamburger span::after  { top: 7px; }
+
+    .mobile-menu {
+        position: fixed;
+        bottom: 90px;
+        right: 20px;
+        width: 220px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        display: none;
+        flex-direction: column;
+        z-index: 2000;
+    }
+    .mobile-menu a {
+        padding: 14px;
+        text-decoration: none;
+        color: #000;
+        border-bottom: 1px solid #eee;
+    }
+  </style>
+
+  <script>
+    document.getElementById("hamburgerBtn").onclick = function(e){
+        e.stopPropagation();
+        const menu = document.getElementById("mobileMenu");
+        menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+    };
+    document.addEventListener("click", ()=> {
+        document.getElementById("mobileMenu").style.display="none";
+    });
+  </script>
+
+</div>

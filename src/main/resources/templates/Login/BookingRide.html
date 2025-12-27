@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Booking Ride</h2>
+
+<form th:action="@{/saveOfferRide}" th:object="${ride}" method="post">
+
+    Source: <input type="text" th:field="*{source}"><br>
+    Destination: <input type="text" th:field="*{destination}"><br>
+    Date: <input type="date" th:field="*{travelDate}"><br>
+    Time: <input type="time" th:field="*{travelTime}"><br>
+    Seats: <input type="number" th:field="*{availableSeats}"><br>
+    Price: <input type="number" th:field="*{price}"><br>
+
+    <button type="submit">Offer Ride</button>
+</form>
+
+</body>
+</html>

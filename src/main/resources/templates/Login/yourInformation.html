@@ -1,0 +1,313 @@
+    <!DOCTYPE html>
+    <html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <meta name="theme-color" content="#0d6efd">
+        <title>Your Profile</title>
+
+        <style>
+            body{
+                margin:0;
+                font-family:'Poppins',sans-serif;
+                background:linear-gradient(135deg,#eaf4ff,#ffffff);
+                color:#0b2c4d;
+            }
+
+            .card{
+                max-width:720px;
+                margin:60px auto;
+                background:#fff;
+                border-radius:22px;
+                padding:28px;
+                box-shadow:0 18px 40px rgba(0,120,255,.15);
+            }
+
+            .top{
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin-bottom:18px;
+            }
+
+            .header{
+                display:flex;
+                gap:22px;
+                align-items:center;
+                margin-bottom:26px;
+            }
+
+            .avatar{
+                width:130px;
+                height:130px;
+                border-radius:50%;
+                border:4px solid #4da3ff;
+                object-fit:cover;
+            }
+
+            label{
+                font-size:12px;
+                color:#557a9e;
+            }
+
+            /* SMALL INPUT BOXES */
+            input, select{
+                width:50%;
+                padding:6px 10px;
+                height:36px;
+                border-radius:6px;
+                border:1px solid #cfe3ff;
+                background:#f4f9ff;
+                font-size:13px;
+                margin-bottom:10px;
+            }
+
+            input[readonly]{
+                background:#eef4ff;
+                cursor:not-allowed;
+            }
+
+            .row{
+                display:grid;
+                grid-template-columns:1fr 1fr;
+                gap:16px;
+            }
+
+            .field{
+                position:relative;
+                display:flex;
+                flex-direction:column;
+            }
+
+            .edit-icon{
+                position:absolute;
+                right:6px;
+                top:28px;
+                cursor:pointer;
+                font-size:13px;
+                color:#1f6fff;
+            }
+
+            .btn{
+                padding:10px 18px;
+                border:none;
+                border-radius:10px;
+                background:linear-gradient(135deg,#4da3ff,#1f6fff);
+                color:#fff;
+                cursor:pointer;
+                font-size:13px;
+            }
+
+            .btn-outline{
+                background:#fff;
+                color:#1f6fff;
+                border:1px solid #1f6fff;
+            }
+
+            .otp-btn{
+                margin-bottom:14px;
+            }
+
+            hr{
+                margin:26px 0;
+                border:none;
+                border-top:1px solid #e0eeff;
+            }
+            .full-width{
+        width:100%;
+        margin-bottom:16px;
+    }
+
+    .inline{
+        display:flex;
+        align-items:center;
+        gap:12px;
+    }
+
+    .inline input{
+        width:50%;   /* half size input */
+    }
+
+    .inline button{
+        white-space:nowrap;
+    }
+
+        </style>
+    </head>
+
+    <body>
+
+    <!-- HEADER -->
+    <div th:replace="~{Login/userheader :: headerFragment}"></div>
+
+    <div class="card">
+
+        <!-- TOP BAR -->
+        <div class="top">
+            <h3>Your Information</h3>
+            <button class="btn" id="saveBtn" form="profileForm" style="display:none">
+                Save Changes
+            </button>
+        </div>
+
+        <!-- PROFILE HEADER -->
+        <div class="header">
+            <img id="profilePreview"
+                 class="avatar"
+                 th:src="${user != null && user.profileImage != null ? user.profileImage : '/images/default-user.png'}"
+                 alt="Profile Photo">
+
+            <div>
+                <h4 th:text="${user.firstName != null ? user.firstName + ' ' + user.lastName : 'User'}">
+                    User
+                </h4>
+
+                <p style="color:#5b7fa6;font-size:13px">Manage your personal details</p>
+
+                <input type="file"
+                       id="photo"
+                       accept="image/*"
+                       hidden
+                       onchange="previewAndUpload()">
+
+                <button type="button"
+                        class="btn-outline btn"
+                        onclick="document.getElementById('photo').click()">
+                    Change Photo
+                </button>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <form th:action="@{/update-profile}"
+              th:object="${user}"
+              method="post"
+              id="profileForm">
+
+            <div class="row">
+                <div class="field">
+                    <label>First Name</label>
+                    <input id="firstName" th:field="*{firstName}" readonly>
+                    <span class="edit-icon" onclick="editField('firstName')">✏️</span>
+                </div>
+
+                <div class="field">
+                    <label>Last Name</label>
+                    <input id="lastName" th:field="*{lastName}" readonly>
+                    <span class="edit-icon" onclick="editField('lastName')">✏️</span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Date of Birth</label>
+                    <input id="dob" type="date" th:field="*{dob}" readonly>
+                    <span class="edit-icon" onclick="editField('dob')">✏️</span>
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+                    <select id="gender" th:field="*{gender}" disabled>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Custom">Custom</option>
+                    </select>
+                    <span class="edit-icon" onclick="editField('gender')">✏️</span>
+                </div>
+            </div>
+
+            <!-- EMAIL (OTP ONLY) -->
+            <!-- EMAIL BLOCK -->
+            <div class="field full-width">
+                <label>Email</label>
+
+                <div class="inline">
+                    <input type="text"
+                           th:value="${user.email}"
+                           readonly>
+
+                    <button type="button"
+                            class="btn-outline btn"
+                            onclick="location.href='/request-otp?type=email'">
+                        Change Email (OTP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- PHONE BLOCK -->
+            <div class="field full-width">
+                <label>Phone</label>
+
+                <div class="inline">
+                    <input type="text"
+                           th:value="${user.phone}"
+                           readonly>
+
+                    <button type="button"
+                            class="btn-outline btn"
+                            onclick="location.href='/request-otp?type=phone'">
+                        Change Phone (OTP)
+                    </button>
+                </div>
+            </div>
+
+
+        </form>
+
+        <hr>
+
+        <button class="btn" onclick="location.href='/change-password'">
+            Change Password (OTP Required)
+        </button>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div th:replace="~{Login/userfooter :: footerFragment}"></div>
+
+    <script>
+        function editField(id){
+            const el = document.getElementById(id);
+
+            if(el.hasAttribute("readonly")){
+                el.removeAttribute("readonly");
+            }
+            if(el.disabled){
+                el.disabled = false;
+            }
+
+            el.focus();
+            document.getElementById("saveBtn").style.display = "inline-block";
+        }
+
+        function previewAndUpload(){
+            const fileInput = document.getElementById("photo");
+            const file = fileInput.files[0];
+            if(!file) return;
+
+            // PREVIEW
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById("profilePreview").src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+
+            // UPLOAD
+            const formData = new FormData();
+            formData.append("photo", file);
+
+            fetch("/upload-profile-photo", {
+                method: "POST",
+                body: formData
+            })
+            .then(r => r.text())
+            .then(path => {
+                document.getElementById("profilePreview").src =
+                    path + "?v=" + new Date().getTime();
+            });
+        }
+    </script>
+
+    </body>
+    </html>

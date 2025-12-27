@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit User</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<h2>Edit User</h2>
+
+<form th:action="@{/admin/users/update}" method="post" th:object="${user}">
+
+  <input type="hidden" th:field="*{id}"/>
+
+  <label>First Name:</label>
+  <input type="text" th:field="*{firstName}" required/>
+  <br>
+
+  <label>Last Name:</label>
+  <input type="text" th:field="*{lastName}" required/>
+  <br>
+
+  <label>DOB:</label>
+  <input type="date" th:field="*{dob}"/>
+  <br>
+
+  <label>Gender:</label>
+  <select th:field="*{gender}">
+    <option value="Male"   th:selected="${user.gender == 'Male'}">Male</option>
+    <option value="Female" th:selected="${user.gender == 'Female'}">Female</option>
+    <option value="Other"  th:selected="${user.gender == 'Other'}">Other</option>
+  </select>
+  <br>
+
+  <label>Email:</label>
+  <input type="email" th:field="*{email}" required/>
+  <br>
+
+  <label>Country Code:</label>
+  <input type="text" th:field="*{countryCode}"/>
+  <br>
+
+  <label>Phone:</label>
+  <input type="text" th:field="*{phone}" required/>
+  <br>
+
+  <label>Password:</label>
+  <input type="text" th:field="*{password}" required/>
+  <br>
+
+  <label>Verified:</label>
+  <input type="checkbox" th:field="*{verified}"/>
+  <br><br>
+
+  <button type="submit">Update User</button>
+</form>
+
+<a th:href="@{/admin/users}">Back to Users</a>
+
+</body>
+</html>
